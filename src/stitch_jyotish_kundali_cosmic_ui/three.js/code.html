@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+<!-- STITCH_THREEJS_START:ANIMATION_8 class="fixed inset-0 w-full h-full bg-transparent" -->
+<div class="fixed inset-0 w-full h-full bg-transparent" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_8" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_8');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+container.appendChild(renderer.domElement);
+
+const orbits = new THREE.Group();
+scene.add(orbits);
+
+const createOrbit = (radius, speed, color) => {
+    const geometry = new THREE.RingGeometry(radius, radius + 0.02, 64);
+    const material = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.1, side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.rotation.x = Math.PI / 2;
+    
+    const planetGeom = new THREE.SphereGeometry(0.1, 16, 16);
+    const planetMat = new THREE.MeshBasicMaterial({ color: color });
+    const planet = new THREE.Mesh(planetGeom, planetMat);
+    
+    const pivot = new THREE.Group();
+    pivot.add(planet);
+    planet.position.x = radius;
+    
+    orbits.add(mesh);
+    orbits.add(pivot);
+    
+    return { pivot, speed };
+};
+
+const planetOrbits = [
+    createOrbit(1.5, 0.02, 0xe8b84b),
+    createOrbit(2.2, 0.015, 0x5c6bc0),
+    createOrbit(3.0, 0.01, 0x9c7fe8),
+    createOrbit(3.8, 0.008, 0x1ab8a0),
+    createOrbit(4.6, 0.005, 0xe8b84b)
+];
+
+// Center Sun/Star
+const sunGeom = new THREE.SphereGeometry(0.4, 32, 32);
+const sunMat = new THREE.MeshBasicMaterial({ color: 0xe8b84b });
+const sun = new THREE.Mesh(sunGeom, sunMat);
+scene.add(sun);
+
+camera.position.z = 8;
+camera.position.y = 2;
+camera.lookAt(0,0,0);
+
+function animate() {
+    requestAnimationFrame(animate);
+    planetOrbits.forEach(o => {
+        o.pivot.rotation.y += o.speed;
+    });
+    sun.scale.setScalar(1 + Math.sin(Date.now() * 0.002) * 0.05);
+    renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+});
+
+animate();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_8 -->
+</body>
+</html>

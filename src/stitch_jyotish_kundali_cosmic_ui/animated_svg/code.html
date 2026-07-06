@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+<!-- STITCH_SVG_START:ANIMATION_9 class="fixed inset-0 w-full h-full" --><div class="fixed inset-0 w-full h-full" id="animated-svg-ANIMATION_9" style="display:block;"><svg viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<circle cx="50" cy="50" fill="none" opacity="0.3" r="48" stroke="#e8b84b" stroke-width="0.2"></circle>
+<circle cx="50" cy="50" fill="none" opacity="0.3" r="35" stroke="#e8b84b" stroke-width="0.2"></circle>
+<circle cx="50" cy="50" fill="none" opacity="0.3" r="20" stroke="#e8b84b" stroke-width="0.2"></circle>
+<g stroke="#e8b84b" stroke-width="0.15">
+<line x1="50" x2="50" y1="2" y2="98"></line>
+<line x1="2" x2="98" y1="50" y2="50"></line>
+<line x1="14.6" x2="85.4" y1="14.6" y2="85.4"></line>
+<line x1="14.6" x2="85.4" y1="85.4" y2="14.6"></line>
+<line transform="rotate(30 50 50)" x1="50" x2="50" y1="50" y2="2"></line>
+<line transform="rotate(60 50 50)" x1="50" x2="50" y1="50" y2="2"></line>
+<line transform="rotate(120 50 50)" x1="50" x2="50" y1="50" y2="2"></line>
+<line transform="rotate(150 50 50)" x1="50" x2="50" y1="50" y2="2"></line>
+</g>
+<path d="M50 45 L55 50 L50 55 L45 50 Z" fill="#e8b84b">
+<animate attributename="opacity" dur="3s" repeatcount="indefinite" values="0.4;1;0.4"></animate>
+</path>
+<style>
+    @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    svg { transform-origin: center; animation: rotate 60s linear infinite; }
+  </style>
+</svg></div><!-- STITCH_SVG_END:ANIMATION_9 -->
+</body>
+</html>

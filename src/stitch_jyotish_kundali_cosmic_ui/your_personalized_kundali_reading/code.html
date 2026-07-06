@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Arjun Jaideep | Jyotish Kundali Insights</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#c6c5d3",
+                    "surface": "#101221",
+                    "surface-container-highest": "#323443",
+                    "surface-container-low": "#191b29",
+                    "on-tertiary-container": "#fbf5ff",
+                    "primary-fixed-dim": "#bac3ff",
+                    "on-error": "#690005",
+                    "on-primary": "#15267b",
+                    "secondary-fixed": "#ffdf9f",
+                    "secondary-container": "#b58a1f",
+                    "on-surface": "#e1e1f6",
+                    "surface-dim": "#101221",
+                    "surface-container-lowest": "#0b0d1b",
+                    "primary-fixed": "#dee0ff",
+                    "surface-tint": "#bac3ff",
+                    "secondary-fixed-dim": "#f0c052",
+                    "secondary": "#f0c052",
+                    "inverse-primary": "#4858ab",
+                    "on-tertiary-fixed-variant": "#503297",
+                    "on-secondary-container": "#372700",
+                    "inverse-on-surface": "#2d2f3f",
+                    "tertiary-fixed-dim": "#cfbcff",
+                    "surface-container-high": "#272938",
+                    "on-secondary": "#402d00",
+                    "on-primary-fixed": "#00105b",
+                    "surface-container": "#1d1f2d",
+                    "on-primary-container": "#f8f6ff",
+                    "primary-container": "#5c6bc0",
+                    "primary": "#bac3ff",
+                    "outline-variant": "#454651",
+                    "tertiary-fixed": "#e9ddff",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "on-background": "#e1e1f6",
+                    "surface-variant": "#323443",
+                    "on-tertiary-fixed": "#22005c",
+                    "error": "#ffb4ab",
+                    "outline": "#8f909d",
+                    "inverse-surface": "#e1e1f6",
+                    "surface-bright": "#363848",
+                    "on-tertiary": "#391680",
+                    "on-primary-fixed-variant": "#2f3f92",
+                    "tertiary": "#cfbcff",
+                    "error-container": "#93000a",
+                    "background": "#101221",
+                    "tertiary-container": "#7c5fc6",
+                    "on-secondary-fixed": "#261a00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit-lg": "32px",
+                    "gutter": "16px",
+                    "unit-xl": "64px",
+                    "unit-sm": "8px",
+                    "container-margin": "24px",
+                    "unit-xs": "4px",
+                    "unit-md": "16px"
+            },
+            "fontFamily": {
+                    "sacred-numeral": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "label-caps": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "sacred-numeral": ["80px", {"lineHeight": "100px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #080a18;
+            color: #e1e1f6;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.75rem;
+        }
+        .glow-aura {
+            filter: blur(40px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        .active-dot {
+            box-shadow: 0 0 15px #f0c052;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Background Shader -->
+<!-- STITCH_SHADER_START:ANIMATION_7 class="fixed inset-0 w-full h-full pointer-events-none opacity-40 z-0" -->
+<div class="fixed inset-0 w-full h-full pointer-events-none opacity-40 z-0" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_7" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_7');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+float hash(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec3 color = vec3(0.031, 0.039, 0.094); // #080a18 base
+    
+    // Nebula glows
+    float nebula1 = length(uv - vec2(0.8, 0.8));
+    color += vec3(0.36, 0.42, 0.75) * exp(-nebula1 * 2.5) * 0.2; // indigo
+    
+    float nebula2 = length(uv - vec2(0.2, 0.2));
+    color += vec3(0.91, 0.72, 0.29) * exp(-nebula2 * 3.0) * 0.15; // gold
+    
+    // Stars
+    vec2 starUV = uv * 200.0;
+    vec2 ipos = floor(starUV);
+    if (hash(ipos) > 0.995) {
+        float blink = 0.5 + 0.5 * sin(u_time * 2.0 + hash(ipos) * 10.0);
+        color += vec3(1.0) * blink * exp(-length(fract(starUV) - 0.5) * 10.0);
+    }
+    
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_7 -->
+<!-- Side Navigation -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full z-40 bg-surface-container-lowest/80 backdrop-blur-xl border-r border-white/5 w-64 shadow-xl">
+<div class="p-unit-lg">
+<h1 class="font-headline-md text-headline-md font-bold text-secondary">Jyotish Kundali</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-70">Vedic Insights</p>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-primary font-bold border-r-4 border-primary bg-primary/10 translate-x-1 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-caps text-label-caps">COSMOS</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">timeline</span>
+<span class="font-label-caps text-label-caps">DASHA</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">workspace_premium</span>
+<span class="font-label-caps text-label-caps">YOGA</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">calculate</span>
+<span class="font-label-caps text-label-caps">NUMEROLOGY</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-caps text-label-caps">READINGS</span>
+</a>
+</nav>
+<div class="p-4 space-y-2 border-t border-white/5">
+<a class="flex items-center gap-4 px-4 py-2 text-on-surface-variant hover:text-on-surface text-sm" href="#">
+<span class="material-symbols-outlined text-sm">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-2 text-on-surface-variant hover:text-on-surface text-sm" href="#">
+<span class="material-symbols-outlined text-sm">help_outline</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-64 relative z-10 min-h-screen px-container-margin md:px-unit-xl py-unit-lg custom-scrollbar overflow-y-auto">
+<!-- Header Profile Card -->
+<header class="max-w-5xl mx-auto mb-unit-xl">
+<div class="glass-card p-unit-lg flex flex-col md:flex-row items-center gap-unit-lg relative overflow-hidden">
+<div class="absolute top-0 left-0 w-32 h-32 bg-primary rounded-full glow-aura"></div>
+<div class="w-32 h-32 rounded-full border-2 border-secondary p-1 shrink-0 bg-surface-container">
+<img class="w-full h-full rounded-full object-cover" data-alt="A refined spiritual portrait of a man named Arjun with a calm expression, set against a dark celestial background with subtle golden aura lighting, evoking Vedic wisdom and introspective strength. The style is professional and minimalist with high-end photographic detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQTFdEBO3a8i4sNTTV67boHUHizCM1pCIR7Mo4ZP2DDRBmywo8hsZ0dTXxv3Fb7pqyrriRNIe-dVJ4s0KcHx6XQvvGReYD135FzxIrpNlrDd-NzIc2oGPVT3H6L5MShoBVC3vVDeYIQu-3mSthBviGn2uHKoaqYOZIHtBv9az5oHP1OXc1cS509XEjcVV3GKnj3QV1_4gV0UxWOwVk0sFgZtHCA0yGyQ3Pu1DM3OacS1GlIkn5837jPnOufRV_vPDGHFhvGPpinbw"/>
+</div>
+<div class="text-center md:text-left flex-1">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Arjun Jaideep</h2>
+<p class="text-primary font-medium tracking-wide">Scorpio Sun · Cancer Moon · Pisces Rising</p>
+<p class="mt-4 italic font-headline-md text-secondary opacity-90 max-w-lg">“The stars incline, but do not bind.”</p>
+</div>
+<div class="flex gap-unit-md mt-4 md:mt-0">
+<button class="px-6 py-2 bg-gradient-to-r from-[#5c6bc0] to-[#3949ab] text-white rounded-full font-semibold shadow-lg hover:opacity-90 transition-all">Download PDF</button>
+<button class="p-2 border border-secondary/30 rounded-full text-secondary hover:bg-secondary/10 transition-all">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+</header>
+<div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-unit-lg">
+<!-- Left Column: Primary Astrology Data -->
+<div class="lg:col-span-2 space-y-unit-lg">
+<!-- Numerology Section -->
+<section>
+<h3 class="font-label-caps text-label-caps mb-4 text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">calculate</span> SACRED NUMERALS
+                    </h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-unit-md">
+<div class="glass-card p-unit-md border-t-4 border-secondary text-center hover:scale-[1.02] transition-transform">
+<span class="font-label-caps text-xs opacity-60">MULANK</span>
+<div class="font-sacred-numeral text-sacred-numeral text-secondary">7</div>
+<button class="text-xs text-on-surface-variant flex items-center justify-center w-full gap-1 mt-2 hover:text-secondary">Meaning <span class="material-symbols-outlined text-xs">keyboard_arrow_down</span></button>
+</div>
+<div class="glass-card p-unit-md border-t-4 border-primary text-center hover:scale-[1.02] transition-transform">
+<span class="font-label-caps text-xs opacity-60">BHAGYANK</span>
+<div class="font-sacred-numeral text-sacred-numeral text-primary">3</div>
+<button class="text-xs text-on-surface-variant flex items-center justify-center w-full gap-1 mt-2 hover:text-primary">Meaning <span class="material-symbols-outlined text-xs">keyboard_arrow_down</span></button>
+</div>
+<div class="glass-card p-unit-md border-t-4 border-tertiary text-center hover:scale-[1.02] transition-transform">
+<span class="font-label-caps text-xs opacity-60">NAME NUMBER</span>
+<div class="font-sacred-numeral text-sacred-numeral text-tertiary">1</div>
+<button class="text-xs text-on-surface-variant flex items-center justify-center w-full gap-1 mt-2 hover:text-tertiary">Meaning <span class="material-symbols-outlined text-xs">keyboard_arrow_down</span></button>
+</div>
+</div>
+</section>
+<!-- Planetary Positions -->
+<section>
+<h3 class="font-label-caps text-label-caps mb-4 text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">star</span> PLANETARY POSITIONS
+                    </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-unit-md">
+<!-- Sun -->
+<div class="glass-card p-4 flex items-center gap-4 relative overflow-hidden group">
+<div class="text-secondary opacity-20 absolute -right-4 -bottom-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-7xl">light_mode</span>
+</div>
+<div class="w-12 h-12 flex items-center justify-center bg-secondary/10 rounded-full text-secondary">
+<span class="material-symbols-outlined">light_mode</span>
+</div>
+<div>
+<h4 class="font-bold">Sun (Surya)</h4>
+<p class="text-xs opacity-70">12° 24' · Scorpio · 10th House</p>
+<p class="text-xs mt-1 italic text-secondary">Strong professional authority.</p>
+</div>
+</div>
+<!-- Moon -->
+<div class="glass-card p-4 flex items-center gap-4 relative overflow-hidden group">
+<div class="text-primary opacity-20 absolute -right-4 -bottom-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-7xl">dark_mode</span>
+</div>
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-full text-primary">
+<span class="material-symbols-outlined">dark_mode</span>
+</div>
+<div>
+<h4 class="font-bold">Moon (Chandra)</h4>
+<p class="text-xs opacity-70">08° 11' · Cancer · 5th House</p>
+<p class="text-xs mt-1 italic text-primary">Highly intuitive &amp; emotional.</p>
+</div>
+</div>
+<!-- Jupiter -->
+<div class="glass-card p-4 flex items-center gap-4 relative overflow-hidden group">
+<div class="text-tertiary opacity-20 absolute -right-4 -bottom-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-7xl">diamond</span>
+</div>
+<div class="w-12 h-12 flex items-center justify-center bg-tertiary/10 rounded-full text-tertiary">
+<span class="material-symbols-outlined">diamond</span>
+</div>
+<div>
+<h4 class="font-bold">Jupiter (Guru)</h4>
+<p class="text-xs opacity-70">21° 45' · Pisces · 1st House</p>
+<p class="text-xs mt-1 italic text-tertiary">Divine protection &amp; wisdom.</p>
+</div>
+</div>
+<!-- Mars -->
+<div class="glass-card p-4 flex items-center gap-4 relative overflow-hidden group">
+<div class="text-error opacity-20 absolute -right-4 -bottom-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-7xl">bolt</span>
+</div>
+<div class="w-12 h-12 flex items-center justify-center bg-error/10 rounded-full text-error">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div>
+<h4 class="font-bold">Mars (Mangal)</h4>
+<p class="text-xs opacity-70">04° 15' · Aries · 2nd House</p>
+<p class="text-xs mt-1 italic text-error">Courageous wealth pursuit.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Dasha Timeline -->
+<section>
+<h3 class="font-label-caps text-label-caps mb-4 text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">schedule</span> VIMSHOTTARI DASHA
+                    </h3>
+<div class="glass-card p-unit-md">
+<div class="relative h-1 bg-white/10 rounded-full mt-8 mb-4">
+<!-- Timeline Dots -->
+<div class="absolute left-0 -top-1.5 w-4 h-4 bg-surface-container rounded-full border border-white/20"></div>
+<div class="absolute left-1/4 -top-1.5 w-4 h-4 bg-surface-container rounded-full border border-white/20"></div>
+<div class="absolute left-1/2 -top-1.5 w-4 h-4 bg-secondary active-dot rounded-full"></div>
+<div class="absolute left-3/4 -top-1.5 w-4 h-4 bg-surface-container rounded-full border border-white/20"></div>
+<div class="absolute left-[98%] -top-1.5 w-4 h-4 bg-surface-container rounded-full border border-white/20"></div>
+</div>
+<div class="flex justify-between text-[10px] font-label-caps opacity-60">
+<span>VENUS 2010</span>
+<span class="text-secondary font-bold opacity-100">SUN 2030 (CURRENT)</span>
+<span>MOON 2036</span>
+</div>
+<p class="mt-4 text-sm text-on-surface-variant bg-surface-container-low/50 p-3 rounded-lg border-l-2 border-secondary">
+                            The Sun Mahadasha marks a period of heightened public visibility and career leadership for you.
+                        </p>
+</div>
+</section>
+<!-- Life Readings Accordion -->
+<section>
+<h3 class="font-label-caps text-label-caps mb-4 text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">auto_stories</span> PERSONALIZED READINGS
+                    </h3>
+<div class="space-y-unit-sm">
+<!-- Open Item -->
+<div class="glass-card border-l-4 border-secondary bg-secondary-container/10 p-unit-md">
+<div class="flex justify-between items-center cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="text-secondary">☀</span>
+<h4 class="font-semibold">Current Year Forecast (2024)</h4>
+</div>
+<span class="material-symbols-outlined">keyboard_arrow_up</span>
+</div>
+<div class="mt-4 text-on-surface-variant leading-relaxed">
+                                This is a transformative year where the transit of Saturn in your 4th house demands emotional maturity. Professional growth is indicated after June when Jupiter moves into your 11th house of gains. Focus on spiritual grounding.
+                            </div>
+</div>
+<!-- Closed Items -->
+<div class="glass-card p-unit-md hover:bg-white/5 cursor-pointer transition-colors">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="text-primary">♀</span>
+<h4 class="font-semibold">Love &amp; Relationships</h4>
+</div>
+<span class="material-symbols-outlined">keyboard_arrow_down</span>
+</div>
+</div>
+<div class="glass-card p-unit-md hover:bg-white/5 cursor-pointer transition-colors">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="text-tertiary">♃</span>
+<h4 class="font-semibold">Career &amp; Wealth</h4>
+</div>
+<span class="material-symbols-outlined">keyboard_arrow_down</span>
+</div>
+</div>
+<div class="glass-card p-unit-md hover:bg-white/5 cursor-pointer transition-colors">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="text-on-surface">🕉</span>
+<h4 class="font-semibold">Spiritual Path</h4>
+</div>
+<span class="material-symbols-outlined">keyboard_arrow_down</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Yogas, Luck, Remedies -->
+<div class="space-y-unit-lg">
+<!-- Yogas -->
+<section>
+<h3 class="font-label-caps text-label-caps mb-4 text-on-surface-variant">ACTIVE YOGAS</h3>
+<div class="space-y-unit-sm">
+<div class="glass-card p-4 relative">
+<div class="flex justify-between items-start">
+<div class="flex gap-2">
+<span class="text-secondary">✦</span>
+<div>
+<h4 class="font-bold text-sm">Gaja Kesari Yoga</h4>
+<p class="text-[10px] opacity-70">Jupiter in Kendra from Moon</p>
+</div>
+</div>
+<span class="bg-[#004d40] text-[#4db6ac] text-[10px] px-2 py-0.5 rounded-full font-bold">ACTIVE</span>
+</div>
+</div>
+<div class="glass-card p-4 relative">
+<div class="flex justify-between items-start">
+<div class="flex gap-2">
+<span class="text-secondary">✦</span>
+<div>
+<h4 class="font-bold text-sm">Hamsa Yoga</h4>
+<p class="text-[10px] opacity-70">Exalted Jupiter in 1st House</p>
+</div>
+</div>
+<span class="bg-[#004d40] text-[#4db6ac] text-[10px] px-2 py-0.5 rounded-full font-bold">ACTIVE</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Lucky Elements -->
+<section>
+<h3 class="font-label-caps text-label-caps mb-4 text-on-surface-variant">LUCKY ELEMENTS</h3>
+<div class="glass-card divide-y divide-white/10">
+<div class="p-4">
+<span class="text-[10px] opacity-60 font-label-caps">GEMSTONE</span>
+<div class="flex items-center gap-2 mt-1">
+<div class="w-3 h-3 rounded-full bg-[#fdd835] shadow-[0_0_8px_#fdd835]"></div>
+<span class="font-bold text-sm">Yellow Sapphire (Pukhraj)</span>
+</div>
+</div>
+<div class="p-4 grid grid-cols-2 gap-4">
+<div>
+<span class="text-[10px] opacity-60 font-label-caps">NUMBERS</span>
+<p class="font-bold text-sm">7, 3, 9</p>
+</div>
+<div>
+<span class="text-[10px] opacity-60 font-label-caps">DAYS</span>
+<p class="font-bold text-sm">Thursday</p>
+</div>
+</div>
+<div class="p-4">
+<span class="text-[10px] opacity-60 font-label-caps">DAILY MANTRA</span>
+<div class="mt-2 bg-primary/10 border border-primary/20 p-3 rounded-lg">
+<p class="text-xs italic text-center text-primary">"Om Gram Grim Graum Sah Gurave Namah"</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Vedic Remedies -->
+<section>
+<div class="glass-card p-unit-md bg-gradient-to-br from-surface-container to-surface">
+<h3 class="font-label-caps text-label-caps mb-4 text-secondary">VEDIC REMEDIES</h3>
+<ul class="space-y-3 text-sm">
+<li class="flex gap-3">
+<span class="text-secondary">✦</span>
+<span>Fast on Thursdays to strengthen Jupiter.</span>
+</li>
+<li class="flex gap-3">
+<span class="text-secondary">✦</span>
+<span>Chant the Hanuman Chalisa on Tuesdays.</span>
+</li>
+<li class="flex gap-3">
+<span class="text-secondary">✦</span>
+<span>Donate yellow items (lentils, cloth) at a temple.</span>
+</li>
+<li class="flex gap-3">
+<span class="text-secondary">✦</span>
+<span>Wear pure silk or cotton during meditation.</span>
+</li>
+</ul>
+</div>
+</section>
+</div>
+</div>
+<!-- Footer -->
+<footer class="max-w-5xl mx-auto mt-unit-xl border-t border-white/10 pt-unit-lg pb-unit-lg text-center opacity-50 text-xs">
+<p>© 2024 Jyotish Kundali. All planetary calculations are based on the Lahiri Ayanamsa.</p>
+</footer>
+</main>
+<!-- Mobile Navigation -->
+<nav class="lg:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface-container-low/90 backdrop-blur-lg border-t border-white/10 shadow-2xl rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-secondary bg-secondary-container/20 rounded-xl px-3 py-1 scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-caps text-[10px]">CHART</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant scale-90" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-label-caps text-[10px]">TIMELINE</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant scale-90" href="#">
+<span class="material-symbols-outlined">diamond</span>
+<span class="font-label-caps text-[10px]">YOGA</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px]">ME</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for Numerology buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.style.transform = 'scale(0.95)';
+                setTimeout(() => btn.style.transform = 'scale(1)', 150);
+            });
+        });
+        
+        // Simple logic to show/hide accordion content (visual only for this prototype)
+        document.querySelectorAll('.life-reading-item').forEach(item => {
+           item.addEventListener('click', () => {
+              // Implementation of toggle could go here
+           });
+        });
+    </script>
+</body></html>
