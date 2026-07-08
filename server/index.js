@@ -1,17 +1,25 @@
 import express from 'express'
 import cors from 'cors'
 import dotenv from 'dotenv'
+import path from 'path'
+import { fileURLToPath } from 'url'
 import { CohereClient } from 'cohere-ai'
 import { readingPrompt } from './prompt.js'
 
 dotenv.config()
 
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
 const app = express()
-const PORT = process.env.PORT || 3001
+const PORT = process.env.PORT || 5173
 const MODEL = process.env.COHERE_MODEL || 'command-r-plus-08-2024'
 
 app.use(cors())
 app.use(express.json())
+
+// Serve React frontend
+app.use(express.static(path.join(__dirname, 'public')))
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -76,6 +84,11 @@ app.post('/api/reading', async (req, res) => {
 
     res.status(500).json({ error: message || 'Something went wrong. Please try again.' })
   }
+})
+
+// Catch-all — serve React for any non-API route
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'))
 })
 
 app.listen(PORT, () => {

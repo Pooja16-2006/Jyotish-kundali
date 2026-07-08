@@ -1,4 +1,5 @@
 {
+  "type": "module",
   "name": "jyotish-kundali",
   "version": "1.0.0",
   "description": "Vedic Astrology & Numerology Reading Web App powered by Google Gemini AI",
