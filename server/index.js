@@ -12,7 +12,7 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 const app = express()
-const PORT = process.env.PORT || 5173
+const PORT = process.env.PORT || 8080
 const MODEL = process.env.COHERE_MODEL || 'command-r-plus-08-2024'
 
 app.use(cors())
